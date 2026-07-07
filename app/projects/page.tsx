@@ -5,8 +5,10 @@ import { BackToHome } from "@/components/back-to-home"
 export default function ProjectsPage() {
   return (
     <PageTransition variant="parallax">
-      <BackToHome />
-      <Projects />
+      <div className="overflow-x-hidden">
+        <BackToHome />
+        <Projects />
+      </div>
     </PageTransition>
   )
 }

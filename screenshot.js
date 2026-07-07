@@ -5,8 +5,7 @@ async function takeScreenshots() {
   const browser = await puppeteer.launch({ headless: 'new' });
   
   const sites = [
-    { url: 'https://eha-rose.vercel.app/', name: 'eha', count: 3 },
-    { url: 'https://www.blueberryfin.com/', name: 'blueberry', count: 3 }
+    { url: 'https://polyblend.net/', name: 'polyblend-screenshot', count: 4 }
   ];
 
   for (const site of sites) {

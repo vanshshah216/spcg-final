@@ -21,17 +21,17 @@ const testimonialsData = [
   },
   {
     id: 3,
-    quote: "The clarity they brought to our business process was remarkable. Every recommendation was backed by data, and the impact on our metrics was measurable and significant.",
-    name: "Elena Rodriguez",
-    role: "VP of Operations",
-    organization: "Global Systems Corp",
+    quote: "Beyond the contract or formal roles, what truly mattered — and what I deeply appreciate — is your willingness to own this initiative and give your best till the very end. From the seed of a thought to a detailed presentation, it’s been a fulfilling journey.",
+    name: "Swapnil Bawane",
+    role: "Representative for Alumni Network",
+    organization: "Sardar Patel Institute of Technology",
   },
   {
     id: 4,
-    quote: "Exceptional attention to detail combined with strategic thinking. They helped us navigate complex challenges with a framework that our entire organization could understand and execute.",
-    name: "James Mitchell",
-    role: "Founder & CEO",
-    organization: "Digital Growth Partners",
+    quote: "I’m happy to share that we’ve officially signed the MoU with Vaave — and this milestone was made possible thanks to the consistent efforts and able support of everyone on the SPCG team. From that seed of a thought to the detailed presentation you all crafted... it’s been a fulfilling journey.",
+    name: "Swapnil Bawane",
+    role: "Representative for Alumni Network",
+    organization: "Sardar Patel Institute of Technology",
   },
 ]
 
