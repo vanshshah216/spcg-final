@@ -218,8 +218,8 @@ export function Hero() {
             </svg>
           </motion.div>
 
-          {/* Letter-by-letter SPCG text */}
-          <div className="absolute inset-0 flex items-center justify-center">
+          {/* Letter-by-letter SPCG text and Full Name */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
             <div className="flex gap-1 sm:gap-2">
               {letters.map((letter) => (
                 <motion.span
@@ -261,6 +261,27 @@ export function Hero() {
                 </motion.span>
               ))}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, delay: 1.8 }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none z-10"
+            >
+              <svg viewBox="0 0 600 600" className="w-[85vw] h-[85vw] max-w-[600px] max-h-[600px] sm:w-[75vw] sm:h-[75vw] md:w-[85vw] md:h-[85vw] preserve-3d drop-shadow-md">
+                <defs>
+                  <path
+                    id="curvePath"
+                    d="M 85,300 A 215,215 0 0,0 515,300"
+                  />
+                </defs>
+                <text className="text-white text-[14px] sm:text-[18px] md:text-[22px] font-medium tracking-[0.25em] uppercase" fill="currentColor">
+                  <textPath href="#curvePath" startOffset="50%" textAnchor="middle">
+                    Sardar Patel Consulting Group
+                  </textPath>
+                </text>
+              </svg>
+            </motion.div>
 
             {/* Gold highlight sweep */}
             <motion.div

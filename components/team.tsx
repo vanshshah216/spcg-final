@@ -338,9 +338,9 @@ export function Team() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative mt-8 md:mt-16 w-full max-w-6xl mx-auto">
             {/* Branches from spine to 3 nodes */}
-            <svg className="absolute left-1/2 top-0 w-full h-40 -translate-x-1/2" style={{ overflow: "visible" }}>
+            <svg className="hidden md:block absolute left-1/2 top-0 w-full h-40 -translate-x-1/2" style={{ overflow: "visible" }}>
               <motion.line
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={isInView ? { pathLength: 1, opacity: 0.6 } : {}}
@@ -438,7 +438,7 @@ export function Team() {
               )}
             </svg>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-24 max-w-6xl mx-auto pt-32">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-24 max-w-6xl mx-auto pt-8 md:pt-32">
               {teamData.levels[1].map((member, idx) => (
                 <div key={`level2-${idx}`} className="flex justify-center">
                   <TeamNode

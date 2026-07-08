@@ -7,17 +7,17 @@ export function Footer() {
   const socialLinks = [
     {
       icon: Mail,
-      href: "mailto:hello@spcg.com",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=spcg@spit.ac.in",
       label: "Email",
     },
     {
       icon: Linkedin,
-      href: "https://linkedin.com",
+      href: "https://www.linkedin.com/company/sardar-patel-consulting-group/",
       label: "LinkedIn",
     },
     {
       icon: Instagram,
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/spcg_spit?igsh=MXF0MmV0Z2Jyem5ycQ==",
       label: "Instagram",
     },
   ]
@@ -39,6 +39,7 @@ export function Footer() {
             className="flex-1"
           >
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">SPCG</h3>
+            <p className="text-[#B8C5D4] font-medium text-lg mb-4">Sardar Patel Consulting Group</p>
             <p className="text-[#B8C5D4] max-w-md">
               Premium digital experiences through innovative design and strategic solutions.
             </p>

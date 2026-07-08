@@ -152,12 +152,6 @@ export function Testimonials() {
                         </div>
                       </div>
                       
-                      {isFront && (
-                        <div className="flex items-center gap-2 text-[#C9A962]/60 text-sm animate-pulse">
-                          <span>Next</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </div>
-                      )}
                     </div>
                   </div>
                 </motion.div>

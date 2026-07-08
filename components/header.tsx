@@ -5,7 +5,7 @@ import { X, Menu } from "react-feather" // Import X and Menu components
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -27,14 +27,12 @@ export function Header() {
     if (isAnchor) {
       e.preventDefault()
       
-      // If not on homepage, navigate to home first with the anchor
       if (pathname !== "/") {
         router.push("/" + href)
         setMobileMenuOpen(false)
         return
       }
       
-      // If on homepage, scroll to the section
       const element = document.querySelector(href)
       if (element) {
         element.scrollIntoView({ behavior: "smooth" })
@@ -43,7 +41,6 @@ export function Header() {
     }
   }
 
-  // Scroll to anchor when returning to homepage
   useEffect(() => {
     const hash = window.location.hash
     if (hash && pathname === "/") {
@@ -60,18 +57,14 @@ export function Header() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
     },
   }
 
   const itemVariants = {
     hidden: { opacity: 0, y: -20 },
     visible: {
-      opacity: 1,
-      y: 0,
+      opacity: 1, y: 0,
       transition: { duration: 0.6, ease: "easeOut" as any },
     },
   }
@@ -84,10 +77,27 @@ export function Header() {
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center h-20">
-          {/* Navigation */}
+        <div className="flex items-center justify-between md:justify-center h-20">
+          
+          {/* Mobile Logo */}
+          <div className="md:hidden text-white font-bold tracking-widest text-xl">
+            SPCG
+          </div>
+          
+          {/* Mobile Toggle Button */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-white hover:text-[#C9A962] transition-colors p-2"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+
+          {/* Desktop Navigation */}
           <motion.div
-            className="flex items-center gap-1"
+            className="hidden md:flex items-center gap-1"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -127,52 +137,50 @@ export function Header() {
               </motion.div>
             ))}
           </motion.div>
-
-
         </div>
 
-        {/* Mobile Navigation */}
-        <motion.div
-          className="md:hidden overflow-hidden"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{
-            height: mobileMenuOpen ? "auto" : 0,
-            opacity: mobileMenuOpen ? 1 : 0,
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="px-4 py-4 space-y-2 border-t border-[#C9A962]/20">
-            {navItems.map((item: any) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{
-                  opacity: mobileMenuOpen ? 1 : 0,
-                  x: mobileMenuOpen ? 0 : -20,
-                }}
-                transition={{ duration: 0.3 }}
-              >
-                {item.isAnchor ? (
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href, item.isAnchor)}
-                    className="block px-4 py-2 text-white hover:text-[#C9A962] hover:bg-[#C9A962]/10 rounded transition-colors cursor-pointer"
+        {/* Mobile Navigation Sidebar */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              className="md:hidden fixed inset-0 top-20 bg-[#0a192f]/98 backdrop-blur-3xl z-40 overflow-y-auto h-[calc(100vh-5rem)] border-t border-[#C9A962]/20 shadow-2xl"
+              initial={{ opacity: 0, x: "100%" }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: "100%" }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="flex flex-col px-8 py-10 space-y-6">
+                {navItems.map((item: any, i) => (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    href={item.href}
-                    className="block px-4 py-2 text-white hover:text-[#C9A962] hover:bg-[#C9A962]/10 rounded transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                    {item.isAnchor ? (
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleNavClick(e, item.href, item.isAnchor)}
+                        className="block text-3xl font-bold text-white hover:text-[#C9A962] py-2 transition-colors border-b border-white/5 pb-6"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="block text-3xl font-bold text-white hover:text-[#C9A962] py-2 transition-colors border-b border-white/5 pb-6"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </motion.header>
   )

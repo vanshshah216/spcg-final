@@ -154,6 +154,9 @@ export function Projects() {
     if (!container) return
 
     const handleWheel = (e: WheelEvent) => {
+      // Only apply horizontal scroll on non-mobile devices (>=768px)
+      if (window.innerWidth < 768) return;
+      
       // Convert vertical scroll to horizontal scroll
       if (e.deltaY !== 0) {
         e.preventDefault()
@@ -179,41 +182,44 @@ export function Projects() {
 
   return (
     <>
-        <div ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-[#0a192f]">
+        <div ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-[#0a192f] flex flex-col md:block">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-x-0 top-24 z-20 text-center text-2xl font-bold text-balance text-white sm:top-28 sm:text-3xl md:top-32 md:text-5xl"
+            className="pointer-events-none relative md:absolute inset-x-0 pt-32 pb-8 md:pt-0 md:top-32 z-20 text-center text-3xl font-bold text-balance text-white md:text-5xl"
           >
             Featured Projects
           </motion.h2>
 
           {/* Edge fades for aesthetic */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0a192f] to-transparent sm:w-24" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0a192f] to-transparent sm:w-24" />
+          <div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0a192f] to-transparent sm:w-24" />
+          <div className="hidden md:block pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0a192f] to-transparent sm:w-24" />
 
-          {/* The horizontally scrolling container */}
+          {/* The scrolling container */}
           <div 
             ref={containerRef}
-            className="flex h-full w-full items-center overflow-x-auto overflow-y-hidden hide-scrollbar scroll-smooth px-[clamp(1.5rem,5vw,4rem)]"
+            className="flex h-full w-full md:items-center overflow-y-auto overflow-x-hidden md:overflow-x-auto md:overflow-y-hidden hide-scrollbar scroll-smooth px-[clamp(1.5rem,5vw,4rem)] pb-[150px] md:pb-0"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            <div className="flex h-full items-center gap-[clamp(5rem,8vw,7.5rem)] relative w-max pb-16 pt-32">
+            <div className="flex flex-col md:flex-row h-max md:h-full items-center gap-[clamp(4rem,8vw,7.5rem)] relative w-full md:w-max pb-24 md:pb-16 pt-8 md:pt-32 mx-auto">
               
-              {/* The Gold Line connecting the projects */}
-              <div className="absolute left-0 right-0 h-1 top-1/2 -translate-y-1/2 bg-[#C9A962]/20 rounded-full z-0 pointer-events-none">
+              {/* Desktop Gold Line */}
+              <div className="hidden md:block absolute left-0 right-0 h-1 top-1/2 -translate-y-1/2 bg-[#C9A962]/20 rounded-full z-0 pointer-events-none">
                 <motion.div
                   className="h-full origin-left bg-gradient-to-r from-[#C9A962]/40 via-[#FFDF88] to-[#C9A962] rounded-full"
                   style={{ width: progressWidth, scaleX: 1, boxShadow: "0 0 20px rgba(212, 175, 55, 0.8)" }}
                 />
               </div>
 
+              {/* Mobile Gold Line */}
+              <div className="md:hidden absolute top-0 bottom-0 w-1 left-1/2 -translate-x-1/2 bg-gradient-to-b from-[#C9A962]/0 via-[#C9A962]/80 to-[#C9A962]/0 rounded-full z-0 pointer-events-none" style={{ boxShadow: "0 0 15px rgba(212, 175, 55, 0.5)" }} />
+
               {projects.map((project, index) => (
                 <div key={project.id} className="relative z-10 flex flex-col items-center">
                   
                   {/* Node on the central line */}
-                  <div className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-[#C9A962] bg-[#0a192f] z-0" style={{ boxShadow: "0 0 10px rgba(212, 175, 55, 0.5)" }} />
+                  <div className="absolute top-1/2 -translate-y-1/2 md:-translate-y-1/2 w-4 h-4 rounded-full border-2 border-[#C9A962] bg-[#0a192f] z-0" style={{ boxShadow: "0 0 10px rgba(212, 175, 55, 0.5)" }} />
 
                   <motion.article
                     initial={{ opacity: 0, y: 28 }}

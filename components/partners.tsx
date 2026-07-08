@@ -28,7 +28,7 @@ export function Partners() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl font-bold text-white text-center text-balance"
+          className="text-3xl md:text-5xl font-bold text-white text-center text-balance"
         >
           Our Partners
         </motion.h2>
@@ -36,7 +36,7 @@ export function Partners() {
 
       <div className="relative w-full overflow-hidden flex">
         <motion.div
-          className="flex gap-8 py-8 min-w-max"
+          className="flex gap-4 md:gap-8 py-8 min-w-max"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             duration: 30,
@@ -47,7 +47,7 @@ export function Partners() {
           {[...partners, ...partners, ...partners, ...partners].map((partner, index) => (
             <div
               key={`partner-${index}`}
-              className="flex-shrink-0 w-48 h-32 bg-[#000f3f]/30 border border-[#000e38] p-6 flex items-center justify-center group hover:border-[#C9A962]/70 transition-colors duration-300"
+              className="flex-shrink-0 w-32 h-24 md:w-48 md:h-32 bg-[#000f3f]/30 border border-[#000e38] p-4 md:p-6 flex items-center justify-center group hover:border-[#C9A962]/70 transition-colors duration-300"
             >
               <img
                 src={partner.logo || "/placeholder.svg"}
